@@ -1,0 +1,20 @@
+{
+  "name": "panda-live",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.33.0",
+  "scripts": {
+    "dev": "pnpm -r --parallel dev",
+    "build": "pnpm --filter @panda-live/shared build && pnpm --filter @panda-live/api build && pnpm --filter @panda-live/web build",
+    "typecheck": "pnpm --filter @panda-live/shared build && pnpm --filter @panda-live/api typecheck && pnpm --filter @panda-live/web typecheck",
+    "db:setup": "pnpm --filter @panda-live/api db:migrate",
+    "db:migrate": "pnpm db:setup",
+    "gateway:bind": "pnpm --filter @panda-live/api gateway:bind",
+    "docker:build": "docker compose build",
+    "docker:up": "docker compose up"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3"
+  }
+}

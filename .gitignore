@@ -1,0 +1,24 @@
+.DS_Store
+.idea/
+.playwright-cli/
+
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+apps/*/dist/
+packages/*/dist/
+.vite/
+
+# Local env and secrets
+.env
+.env.*
+!.env.example
+
+# Logs and test artifacts
+*.log
+coverage/
+playwright-report/
+test-results/
