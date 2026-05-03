@@ -1,0 +1,64 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    profiles: ["local-db"]
+    environment:
+      POSTGRES_USER: panda_live
+      POSTGRES_PASSWORD: panda_live
+      POSTGRES_DB: panda_live
+    ports:
+      - "55432:5432"
+    volumes:
+      - panda-live-postgres:/var/lib/postgresql/data
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      DATABASE_URL: ${DATABASE_URL:-postgres://panda_live:panda_live@postgres:5432/panda_live}
+      WEB_ORIGIN: ${WEB_ORIGIN:-http://localhost:5173}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET}
+      BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://localhost:4000}
+      PASSKEY_RP_ID: ${PASSKEY_RP_ID:-localhost}
+      PASSKEY_ORIGIN: ${PASSKEY_ORIGIN:-http://localhost:5173}
+      PANDA_LIVE_INVITE_EMAILS: ${PANDA_LIVE_INVITE_EMAILS}
+      RESEND_API_KEY: ${RESEND_API_KEY}
+      EMAIL_FROM: ${EMAIL_FROM:-Panda Live <live@salespanda.app>}
+      SPEECHMATICS_API_KEY: ${SPEECHMATICS_API_KEY}
+      SPEECHMATICS_REALTIME_URL: ${SPEECHMATICS_REALTIME_URL:-wss://eu.rt.speechmatics.com/v2/}
+      SPEECHMATICS_LANGUAGE: ${SPEECHMATICS_LANGUAGE:-sk}
+      SPEECHMATICS_OPERATING_POINT: ${SPEECHMATICS_OPERATING_POINT:-enhanced}
+      SPEECHMATICS_MAX_DELAY: ${SPEECHMATICS_MAX_DELAY:-4}
+      SPEECHMATICS_DIARIZATION: ${SPEECHMATICS_DIARIZATION:-speaker}
+      SPEECHMATICS_END_OF_UTTERANCE_SILENCE_SECONDS: ${SPEECHMATICS_END_OF_UTTERANCE_SILENCE_SECONDS:-1}
+      SPEECHMATICS_MAX_BUFFERED_BYTES: ${SPEECHMATICS_MAX_BUFFERED_BYTES:-2097152}
+      GATEWAY_BINDING_ENCRYPTION_KEY: ${GATEWAY_BINDING_ENCRYPTION_KEY}
+      LIVE_STREAM_BUFFER_MAX_MS: ${LIVE_STREAM_BUFFER_MAX_MS:-4000}
+      LIVE_CONTEXT_MIN_CHARS: ${LIVE_CONTEXT_MIN_CHARS:-500}
+      LIVE_CONTEXT_MIN_WORDS: ${LIVE_CONTEXT_MIN_WORDS:-80}
+      LIVE_CONTEXT_FORCE_MIN_CHARS: ${LIVE_CONTEXT_FORCE_MIN_CHARS:-40}
+      LIVE_CONTEXT_MAX_MS: ${LIVE_CONTEXT_MAX_MS:-45000}
+      LIVE_CONTEXT_MAX_CHARS: ${LIVE_CONTEXT_MAX_CHARS:-1800}
+      LIVE_SESSION_MAX_MS: ${LIVE_SESSION_MAX_MS:-14400000}
+      LIVE_MAX_ACTIVE_STREAMS_PER_USER: ${LIVE_MAX_ACTIVE_STREAMS_PER_USER:-1}
+      LIVE_TRANSCRIPT_RETENTION_MS: ${LIVE_TRANSCRIPT_RETENTION_MS:-900000}
+      GATEWAY_REQUEST_TIMEOUT_MS: ${GATEWAY_REQUEST_TIMEOUT_MS:-10000}
+    ports:
+      - "4000:4000"
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:4000}
+    ports:
+      - "5173:80"
+    depends_on:
+      - api
+
+volumes:
+  panda-live-postgres:
