@@ -15,7 +15,7 @@
     "@vitejs/plugin-react": "^5.1.2",
     "better-auth": "^1.6.9",
     "lucide-react": "^0.562.0",
-    "react": "^19.2.3",
+    "react": "^19.2.6",
     "react-dom": "^19.2.3",
     "vite": "^7.3.0"
   },
