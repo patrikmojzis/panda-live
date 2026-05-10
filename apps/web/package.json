@@ -16,7 +16,7 @@
     "better-auth": "^1.6.9",
     "lucide-react": "^0.562.0",
     "react": "^19.2.3",
-    "react-dom": "^19.2.3",
+    "react-dom": "^19.2.6",
     "vite": "^7.3.0"
   },
   "devDependencies": {
