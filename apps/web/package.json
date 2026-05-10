@@ -10,7 +10,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@better-auth/passkey": "^1.6.9",
+    "@better-auth/passkey": "^1.6.10",
     "@panda-live/shared": "workspace:*",
     "@vitejs/plugin-react": "^5.1.2",
     "better-auth": "^1.6.9",
